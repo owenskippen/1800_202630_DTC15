@@ -16,6 +16,11 @@ const scanStatus = document.getElementById("scanStatus");
 const scanStatusLight = document.getElementById("scanStatusLight");
 const scanStatusText = document.getElementById("scanStatusText");
 
+// ---------- Status light ----------
+// VirusTotal takes a while to finish a scan. Instead of making the user keep pressing
+// "Check results", the page asks the server every 15 seconds in the background ("polling")
+// and shows a coloured light: yellow while scanning, green when done, red if something went wrong.
+
 // How often to ask VirusTotal if the scan is done.
 // The free VirusTotal API only allows 4 requests per minute, so keep this at 15s or more.
 const POLL_INTERVAL_MS = 15000;
@@ -49,11 +54,13 @@ function getCurrentUser() {
 // state is "scanning", "done", or "error"
 function setScanStatus(state, text) {
     scanStatus.hidden = false;
+    // Changing the class changes the light's colour (see .scan-status-light in style.css)
     scanStatusLight.className = "scan-status-light " + state;
     scanStatusText.textContent = text;
 }
 
 // Stop any background status check that is running
+// (clearTimeout cancels the next check that setTimeout scheduled)
 function stopPolling() {
     if (pollTimer !== null) {
         clearTimeout(pollTimer);
@@ -62,7 +69,8 @@ function stopPolling() {
 }
 
 
-// Ask the server if the scan has finished, and keep asking until it has
+// Ask the server if the scan has finished, and keep asking until it has.
+// analysisId is the scan being checked; attempt counts how many checks have been made.
 async function pollScanStatus(analysisId, attempt) {
 
     // A new scan was started, so stop checking the old one
@@ -71,15 +79,18 @@ async function pollScanStatus(analysisId, attempt) {
     }
 
     try {
+        // Our Express server asks VirusTotal for the scan's status (it keeps the API key private)
         const response = await fetch(
             "/api/analysis/" + encodeURIComponent(analysisId)
         );
         const result = await response.json();
 
+        // Check again after waiting: the user may have started a new scan in the meantime
         if (analysisId !== currentAnalysisId) {
             return;
         }
 
+        // Done: turn the light green and let the user see the results
         if (response.ok && result.status === "completed") {
             setScanStatus("done", "Scan complete! Your results are ready.");
             checkResultButton.disabled = false;
@@ -92,6 +103,7 @@ async function pollScanStatus(analysisId, attempt) {
         console.error("Status check error:", error);
     }
 
+    // Not done yet. After 20 tries (about 5 minutes), stop and let the user check by hand.
     if (attempt + 1 >= MAX_POLLS) {
         setScanStatus(
             "error",
@@ -102,6 +114,8 @@ async function pollScanStatus(analysisId, attempt) {
         return;
     }
 
+    // Otherwise, check again in 15 seconds. The function schedules its own next call,
+    // so the checks keep going until the scan is done or the limit is reached.
     pollTimer = setTimeout(function () {
         pollScanStatus(analysisId, attempt + 1);
     }, POLL_INTERVAL_MS);
@@ -154,9 +168,10 @@ scanButton.addEventListener("click", async function () {
         checkResultButton.hidden = false;
         checkResultButton.disabled = true;
 
+        // Yellow light while VirusTotal works on the scan
         setScanStatus("scanning", "Scanning... this usually takes under a minute.");
 
-        // Start checking in the background
+        // Start checking in the background (the first check is 15 seconds from now)
         const analysisId = currentAnalysisId;
         pollTimer = setTimeout(function () {
             pollScanStatus(analysisId, 0);
@@ -202,7 +217,7 @@ checkResultButton.addEventListener("click", async function () {
             return;
         }
 
-        // The scan is done, so no need to keep checking
+        // The scan is done, so no need to keep checking in the background
         stopPolling();
         setScanStatus("done", "Scan complete!");
         checkResultButton.classList.remove("results-ready");
