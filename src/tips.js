@@ -24,7 +24,6 @@ async function loadTips() {
   try {
     // Get all documents from the tips collection
     const tipsSnapshot = await getDocs(collection(db, "tips"));
-    console.log("Firestore tips loaded:", tipsSnapshot.size);
 
     // Clear both sections
     officialTipsContainer.innerHTML = "";
@@ -84,7 +83,7 @@ async function loadTips() {
 
     }
   } catch (error) {
-    console.log("Error loading tips:", error);
+    console.error("Error loading tips:", error);
   }
 }
 
@@ -124,7 +123,6 @@ function displayTip(tipDoc, container, user) {
       const currentUser = auth.currentUser;
       // Make sure the user still owns this tip
       if (!currentUser || tip.userId !== currentUser.uid) {
-        console.log("You cannot delete someone else's tip.");
         return;
       }
 
@@ -141,7 +139,6 @@ function displayTip(tipDoc, container, user) {
         await deleteDoc(
           doc(db, "tips", tipDoc.id)
         );
-        console.log("Tip deleted!");
         // Reload both sections
         loadTips();
 

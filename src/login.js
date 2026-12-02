@@ -91,25 +91,17 @@ signupForm.addEventListener("submit", async function (event) {
 });
 
 async function checkUserInFirestore(user) {
-    console.log("Checking Firestore for user:", user.uid);
-
     const userRef = doc(db, "users", user.uid);
 
     const userDoc = await getDoc(userRef);
 
     if (!userDoc.exists()) {
-        console.log("User does not exist. Creating document...");
-
         await setDoc(userRef, {
             firstName: user.displayName ? user.displayName.split(" ")[0] : "",
             lastName: user.displayName ? user.displayName.split(" ").slice(1).join(" ") : "",
             email: user.email,
             createdAt: serverTimestamp()
         });
-
-        console.log("User successfully added to Firestore!");
-    } else {
-        console.log("User already exists in Firestore.");
     }
 }
 

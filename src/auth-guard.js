@@ -6,8 +6,6 @@ onAuthStateChanged(auth, function (user) {
     if (!user) {
         window.location.replace("./login.html");
     } else {
-        console.log("Logged in as:", user.email);
-
         // Make the user's information available to this page
         document.dispatchEvent(
             new CustomEvent("userLoggedIn", {

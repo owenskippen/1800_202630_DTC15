@@ -25,7 +25,7 @@ export default defineConfig({
         history: resolve(__dirname, "history.html"),
         breaches: resolve(__dirname, "breaches.html"),
         profile: resolve(__dirname, "profile.html"),
-        guide: resolve(__dirname, "How_to_Use_DTC15.html"),
+        guide: resolve(__dirname, "how-to-use.html"),
       },
     },
   },
