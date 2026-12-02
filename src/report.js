@@ -28,7 +28,7 @@ form.addEventListener("submit", async function (event) {
     message.textContent = "Report submitted. Thank you for your feedback.";
     form.reset();
   } catch (error) {
-    console.log(error);
-    message.textContent = "something went wrong. Please try again later.";
+    console.error("Could not submit report:", error);
+    message.textContent = "Something went wrong. Please try again later.";
   }
 });

@@ -26,15 +26,6 @@ const DEFAULT_ALERT_PREFS = { scam: true, breach: true };
 let latestAlerts = [];
 let alertPrefs = { ...DEFAULT_ALERT_PREFS };
 
-// Log which home button was clicked (the link still opens its page)
-function setupHomeButtons() {
-  document.querySelectorAll(".home-btn").forEach((button) => {
-    button.addEventListener("click", () => {
-      console.log("Home button clicked: " + button.id);
-    });
-  });
-}
-
 // Read the logged-in user's name from the users collection and show it in the greeting
 function showUserName() {
   onAuthStateChanged(auth, async (user) => {
@@ -142,8 +133,8 @@ function renderRecentAlerts() {
   recentAlerts.replaceChildren(list);
 }
 
-// Load recent alerts based on the user's saved settings
-function showAlertsAndSettings() {
+// Load the newest alerts and the user's alert settings, then list the alerts they turned on
+function showRecentAlerts() {
   const recentAlerts = document.getElementById("recentAlerts");
 
   onAuthStateChanged(auth, async (user) => {
@@ -249,8 +240,7 @@ function checkTime(check) {
   return check.checkedAt ? check.checkedAt.toMillis() : 0;
 }
 
-document.addEventListener("DOMContentLoaded", setupHomeButtons);
 showUserName();
 showRecentScans();
-showAlertsAndSettings();
+showRecentAlerts();
 showBreachChecks();

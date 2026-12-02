@@ -230,7 +230,7 @@ checkResultButton.addEventListener("click", async function () {
                 );
 
                 // Save the scan information
-                const docRef = await addDoc(scansCollection, {
+                await addDoc(scansCollection, {
                     url: currentScannedUrl,
                     scanDate: serverTimestamp(),
                     malicious: malicious,
@@ -239,8 +239,6 @@ checkResultButton.addEventListener("click", async function () {
                     undetected: undetected,
                     analysisID: currentAnalysisId
                 });
-
-                console.log("Scan saved to Firestore:", docRef.id);
 
                 scanSaved = true;
 

@@ -1,7 +1,7 @@
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap';
 
-// If you have custom global styles, import them as well:
+// Shared site styles
 import '../styles/style.css';
 
 import { auth } from "./firebase.js";
