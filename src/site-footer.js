@@ -8,7 +8,7 @@ class MainFooter extends HTMLElement {
     this.innerHTML = `
             <!-- Footer: single source of truth -->
             <footer class="site-footer">
-                <p>DTC15 Scam-Safety App &middot; COMP 1800, BCIT</p>
+                <p>DTC15 Online-Safety App &middot; COMP 1800, BCIT</p>
             </footer>
         `;
   }

@@ -35,7 +35,6 @@ let currentScannedUrl = "";
 // Check if the scan has already been saved
 let scanSaved = false;
 
-
 // Wait until Firebase finishes checking the user's login
 function getCurrentUser() {
     return new Promise((resolve) => {
@@ -46,7 +45,6 @@ function getCurrentUser() {
     });
 }
 
-
 // Update the status light and its text
 // state is "scanning", "done", or "error"
 function setScanStatus(state, text) {
@@ -54,7 +52,6 @@ function setScanStatus(state, text) {
     scanStatusLight.className = "scan-status-light " + state;
     scanStatusText.textContent = text;
 }
-
 
 // Stop any background status check that is running
 function stopPolling() {
@@ -265,11 +262,13 @@ checkResultButton.addEventListener("click", async function () {
 
         // Display the results
         scanResults.innerHTML = `
-            <h3>Scan Results</h3>
-            <p><strong>Malicious:</strong> ${malicious}</p>
-            <p><strong>Suspicious:</strong> ${suspicious}</p>
-            <p><strong>Harmless:</strong> ${harmless}</p>
-            <p><strong>Undetected:</strong> ${undetected}</p>
+            <h3 class="pt-4">Scan Results</h3>
+            <p><span class="badge rounded-pill text-bg-danger"><strong>Malicious:</strong> ${malicious}</span><br>Security engines that identified the website as malicious or dangerous.</p>
+            <p><span class="badge rounded-pill text-bg-warning"><strong>Suspicious:</strong> ${suspicious}</span><br>Security engines that found something unusual or potentially unsafe about the website.</p>
+            <p><span class="badge rounded-pill text-bg-success"><strong>Harmless:</strong> ${harmless}</span><br>Security engines that did not identify the website as a threat.</p>
+            <p><span class="badge rounded-pill text-bg-secondary"><strong>Undetected:</strong> ${undetected}</span><br>Security engines that could not give the website a clear safety verdict.
+            <br><p1 class="text-secondary">This does not mean it is unsafe, make sure to always be careful while browsing websites.</p1>
+            </p>
         `;
 
         if (malicious > 0 || suspicious > 0) {
