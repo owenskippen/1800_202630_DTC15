@@ -1,3 +1,13 @@
+// Firestore security rules: decide who can read and write each collection.
+// They run on Google's servers, so they protect the data even if someone changes the website's code.
+//
+// How to read them:
+//   request.auth              = the logged-in user (null if logged out); request.auth.uid is their id
+//   resource.data             = the document as it is now, in the database
+//   request.resource.data     = the document as it would be after the change
+//   create / read / update / delete = the actions; anything not allowed is blocked
+//
+// Deploy after changing: firebase deploy --only firestore:rules
 rules_version = '2';
 
 service cloud.firestore {
@@ -11,7 +21,9 @@ service cloud.firestore {
       allow create: if request.auth != null
                     && request.resource.data.userId == request.auth.uid;
 
-      // Users can only change or delete tips that they created
+      // Users can only change or delete tips that they created.
+      // For updates, the tip must belong to them now AND still belong to them after the change,
+      // so nobody can give their tip to someone else.
       allow update: if request.auth != null
                     && resource.data.userId == request.auth.uid
                     && request.resource.data.userId == request.auth.uid;
@@ -20,7 +32,8 @@ service cloud.firestore {
                     && resource.data.userId == request.auth.uid;
     }
 
-    // Allow users to access their own user document (name, alert preferences)
+    // Allow users to access their own user document (name, alert preferences).
+    // {userId} is the document id, which is the user's uid, so it must match the logged-in user.
     match /users/{userId} {
       allow read, create, update: if request.auth != null
                                   && request.auth.uid == userId;
@@ -28,7 +41,8 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    // Allow users to access their own scan history
+    // Allow users to access their own scan history.
+    // Scans can be added and read, but never changed or deleted, so the history stays accurate.
     match /users/{userId}/scans/{scanId} {
       allow read, create: if request.auth != null
                           && request.auth.uid == userId;
@@ -36,7 +50,9 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
-    // Allow logged-in users to submit scam reports
+    // Allow logged-in users to submit scam reports.
+    // A report must be saved under the user's own id and start as "pending".
+    // Reports can't be read from the app (they are reviewed in the Firebase console).
     match /reports/{reportId} {
       allow create: if request.auth != null
                     && request.resource.data.userID == request.auth.uid
@@ -55,6 +71,8 @@ service cloud.firestore {
     // Users can only access their own breach history.
     // Each user + email pair has one document, so checking the same email
     // again updates that document instead of making a copy.
+    // Breach checks are stored in their own collection, so each document has a userId field
+    // that the rules check (the Home page's query filters on userId to match).
     match /breachHistory/{historyId} {
       allow create: if request.auth != null
                     && request.resource.data.userId == request.auth.uid;
@@ -69,7 +87,7 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    // Block everything else
+    // Block everything else (any collection not listed above)
     match /{document=**} {
       allow read, write: if false;
     }

@@ -1,4 +1,5 @@
-
+// Shared navbar, used on every page as <site-navbar></site-navbar>.
+// A custom HTML element: the navbar is written once here instead of copied into every page.
 import { auth } from "./firebase.js";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 
@@ -7,6 +8,9 @@ class MainNavbar extends HTMLElement {
     this.renderNavbar();
   }
 
+  // Bootstrap navbar: "navbar-expand-lg" shows the links in a row on large screens.
+  // On phones the links fold into a menu button (navbar-toggler), which opens the
+  // "collapse" area with the id mainNavLinks.
   renderNavbar() {
     this.innerHTML = `
             <nav class="navbar navbar-expand-lg navbar-dark shadow">
@@ -152,9 +156,11 @@ class MainNavbar extends HTMLElement {
 
   // Highlight the current page
   highlightCurrentPage() {
+    // The last part of the address, e.g. "/main.html" -> "main.html" ("/" alone means index.html)
     const currentPage =
       window.location.pathname.split("/").pop() || "index.html";
 
+    // Give the matching link the "active" class, which style.css colours orange
     this.querySelectorAll(".navbar-links a").forEach((link) => {
       if (link.getAttribute("href") === "./" + currentPage) {
         link.classList.add("active");
