@@ -136,8 +136,10 @@
   cursor: pointer;
 }
 
-/* Primary buttons */
-.btn-primary {
+/* ---------- Primary buttons ---------- */
+button.btn-primary,
+a.btn-primary,
+input.btn-primary {
   --bs-btn-color: white;
   --bs-btn-bg: #1e3a5f;
   --bs-btn-border-color: #1e3a5f;
@@ -150,11 +152,17 @@
   --bs-btn-active-bg: #2f5a8a;
   --bs-btn-active-border-color: #2f5a8a;
 
+  --bs-btn-disabled-color: white;
+  --bs-btn-disabled-bg: #1e3a5f;
+  --bs-btn-disabled-border-color: #1e3a5f;
+
   --bs-btn-focus-shadow-rgb: 30, 58, 95;
 }
 
-/* Outline buttons */
-.btn-outline-primary {
+/* ---------- Outline buttons ---------- */
+button.btn-outline-primary,
+a.btn-outline-primary,
+input.btn-outline-primary {
   --bs-btn-color: #1e3a5f;
   --bs-btn-border-color: #1e3a5f;
 
@@ -165,6 +173,10 @@
   --bs-btn-active-color: white;
   --bs-btn-active-bg: #2f5a8a;
   --bs-btn-active-border-color: #2f5a8a;
+
+  --bs-btn-disabled-color: #1e3a5f;
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: #1e3a5f;
 
   --bs-btn-focus-shadow-rgb: 30, 58, 95;
 }
