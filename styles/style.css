@@ -136,31 +136,37 @@
   cursor: pointer;
 }
 
-/* Hero buttons */
+/* Primary buttons */
 .btn-primary {
-  background-color: #1e3a5f;
-  border-color: #1e3a5f;
+  --bs-btn-color: white;
+  --bs-btn-bg: #1e3a5f;
+  --bs-btn-border-color: #1e3a5f;
+
+  --bs-btn-hover-color: white;
+  --bs-btn-hover-bg: #2f5a8a;
+  --bs-btn-hover-border-color: #2f5a8a;
+
+  --bs-btn-active-color: white;
+  --bs-btn-active-bg: #2f5a8a;
+  --bs-btn-active-border-color: #2f5a8a;
+
+  --bs-btn-focus-shadow-rgb: 30, 58, 95;
 }
 
-.btn-primary:hover {
-  background-color: #2f5a8a;
-  border-color: #2f5a8a;
-}
-
-.btn-primary:click {
-  background-color: #2f5a8a;
-}
-
-/* Outline button */
+/* Outline buttons */
 .btn-outline-primary {
-  color: #1e3a5f;
-  border-color: #1e3a5f;
-}
+  --bs-btn-color: #1e3a5f;
+  --bs-btn-border-color: #1e3a5f;
 
-.btn-outline-primary:hover {
-  background-color: #2f5a8a;
-  border-color: #2f5a8a;
-  color: white;
+  --bs-btn-hover-color: white;
+  --bs-btn-hover-bg: #2f5a8a;
+  --bs-btn-hover-border-color: #2f5a8a;
+
+  --bs-btn-active-color: white;
+  --bs-btn-active-bg: #2f5a8a;
+  --bs-btn-active-border-color: #2f5a8a;
+
+  --bs-btn-focus-shadow-rgb: 30, 58, 95;
 }
 
 .hero-image {
